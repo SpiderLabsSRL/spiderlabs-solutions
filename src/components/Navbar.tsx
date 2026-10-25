@@ -7,6 +7,7 @@ const navLinks = [
   { href: "#inicio", label: "Inicio" },
   { href: "#mision-vision", label: "Misión y Visión" },
   { href: "#servicios", label: "Servicios" },
+  { href: "#clientes", label: "Clientes" },
   { href: "#pruebas", label: "Pruebas Interactivas" },
   { href: "#contacto", label: "Contacto" },
 ];
@@ -21,8 +22,8 @@ const Navbar = () => {
       setIsOpen(false);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Cerrar menú al hacer clic fuera
@@ -33,69 +34,64 @@ const Navbar = () => {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const scrollToSection = (href: string) => {
     const id = href.replace("#", "");
-    
-    // Primero cerramos el menú
+
     setIsOpen(false);
-    
-    // Pequeño delay para que se cierre el menú antes de hacer scroll
+
     setTimeout(() => {
       const element = document.getElementById(id);
-      
+
       if (element) {
-        // Calcular la posición del navbar fijo
-        const navbarHeight = 80; // Altura aproximada del navbar en px
+        const navbarHeight = 80;
         const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
-        
+        const offsetPosition =
+          elementPosition + window.pageYOffset - navbarHeight;
+
         window.scrollTo({
           top: offsetPosition,
-          behavior: "smooth"
+          behavior: "smooth",
         });
       } else {
-        // Fallback para querySelector
         const elementByQuery = document.querySelector(href);
         if (elementByQuery) {
           const elementPosition = elementByQuery.getBoundingClientRect().top;
           const offsetPosition = elementPosition + window.pageYOffset - 80;
-          
+
           window.scrollTo({
             top: offsetPosition,
-            behavior: "smooth"
+            behavior: "smooth",
           });
         }
       }
-    }, 300); // Tiempo suficiente para que se cierre la animación del menú
+    }, 300);
   };
 
-  // Función específica para móviles con manejo más robusto
   const handleMobileClick = (href: string) => {
-    // Forzar el cierre inmediato
     setIsOpen(false);
-    
-    // Esperar al siguiente ciclo de renderizado
+
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const id = href.replace("#", "");
         const element = document.getElementById(id);
-        
+
         if (element) {
-          // Usar scrollIntoView con opciones
-          element.scrollIntoView({ 
+          element.scrollIntoView({
             behavior: "smooth",
-            block: "start"
+            block: "start",
           });
         } else {
-          // Intentar con offset manual
           setTimeout(() => {
             const targetElement = document.querySelector(href);
             if (targetElement) {
-              targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+              targetElement.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
             }
           }, 350);
         }
@@ -104,7 +100,7 @@ const Navbar = () => {
   };
 
   return (
-    <motion.nav 
+    <motion.nav
       ref={navRef}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -114,14 +110,14 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <motion.div 
+          <motion.div
             whileHover={{ scale: 1.05 }}
             className="flex items-center gap-3 cursor-pointer"
             onClick={() => scrollToSection("#inicio")}
           >
-            <img 
-              src={logo} 
-              alt="SpiderLabs Logo" 
+            <img
+              src={logo}
+              alt="SpiderLabs Logo"
               className="h-12 w-12 rounded-lg object-cover"
             />
             <div>
@@ -165,7 +161,7 @@ const Navbar = () => {
         {/* Mobile Navigation */}
         <AnimatePresence>
           {isOpen && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -173,7 +169,7 @@ const Navbar = () => {
               className="lg:hidden py-4 border-t border-navy-700 overflow-hidden bg-navy-900"
             >
               <div className="flex flex-col gap-2">
-                {navLinks.map((link, index) => (
+                {navLinks.map((link) => (
                   <button
                     key={link.href}
                     onClick={() => handleMobileClick(link.href)}

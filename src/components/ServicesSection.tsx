@@ -1,6 +1,6 @@
 import { 
   Code2, 
-  Smartphone, 
+  Monitor,
   Globe, 
   Database, 
   Shield, 
@@ -21,7 +21,7 @@ const services = [
     description: "Plataformas web modernas, responsivas y optimizadas para ofrecer la mejor experiencia de usuario.",
   },
   {
-    icon: Smartphone,
+    icon: Monitor,
     title: "Apps de Escritorio",
     description: "Aplicaciones de escritorio potentes y flexibles que elevan la productividad de tu negocio y fortalecen la relación con tus clientes.",
   },
