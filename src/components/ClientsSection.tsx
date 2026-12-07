@@ -6,7 +6,7 @@ import { Handshake } from "lucide-react";
 // Carpeta: src/assets/clientes/
 // Renombra tus 10 imágenes con estos nombres (o ajusta los imports)
 // ============================================================
-import cliente1 from "@/assets/clientes/ENERFIT.png";
+import cliente1 from "@/assets/clientes/SAVAGE.jpeg";
 import cliente2 from "@/assets/clientes/FENIX.jpeg";
 import cliente3 from "@/assets/clientes/HOKORI.png";
 import cliente4 from "@/assets/clientes/INSTACAR.jpeg";
@@ -16,9 +16,10 @@ import cliente7 from "@/assets/clientes/MUTANT.png";
 import cliente8 from "@/assets/clientes/NEOLED.png";
 import cliente9 from "@/assets/clientes/PUNTOCLICK.jpeg";
 import cliente10 from "@/assets/clientes/TRAXZION.png";
+import cliente11 from "@/assets/clientes/ARMONIA.png";
 
 const clients = [
-  { name: "ENERFIT NUTRITION", image: cliente1 },
+  { name: "SAVAGE FITNESS CLUB", image: cliente1 },
   { name: "INMOBILIARIA FENIX", image: cliente2 },
   { name: "HOKKORI", image: cliente3 },
   { name: "INSTACAR.BO", image: cliente4 },
@@ -28,6 +29,7 @@ const clients = [
   { name: "NEOLED", image: cliente8 },
   { name: "PUNTO CLICK", image: cliente9 },
   { name: "TRAXZION", image: cliente10 },
+  { name: "ARMONIA", image: cliente11 },
 ];
 
 // Duplicamos el array para el loop infinito sin saltos
