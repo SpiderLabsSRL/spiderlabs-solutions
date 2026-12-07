@@ -1,0 +1,6 @@
+# Redirigir el dominio antiguo de Netlify al dominio nuevo (301 permanente)
+https://spiderlabs.netlify.app/*  https://spiderlabsystems.com/:splat  301!
+http://spiderlabs.netlify.app/*   https://spiderlabsystems.com/:splat  301!
+
+# SPA: todas las rutas sirven index.html
+/*  /index.html  200
